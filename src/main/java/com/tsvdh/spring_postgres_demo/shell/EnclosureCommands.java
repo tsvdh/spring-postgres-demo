@@ -9,6 +9,7 @@ import org.springframework.shell.core.command.annotation.Command;
 import org.springframework.shell.core.command.annotation.CommandGroup;
 import org.springframework.stereotype.Component;
 
+import java.lang.IO;
 import java.util.Optional;
 
 @Slf4j
@@ -25,12 +26,12 @@ public class EnclosureCommands {
 
     @Command(name = "get", description = "Get enclosure")
     public void get(@Argument(index = 0, description = "id") int id) {
-        System.out.println(getService().getEnclosure(id));
+        IO.println(getService().getEnclosure(id));
     }
 
     @Command(name = "get-all", description = "Get all enclosures")
     public void getAll() {
-        getService().getEnclosures().forEach(System.out::println);
+        getService().getEnclosures().forEach(IO::println);
     }
 
     @Command(name = "add", description = "Add enclosure")
@@ -38,7 +39,7 @@ public class EnclosureCommands {
                     @Argument(index = 1, description = "food") int food
     ) {
         Optional<Integer> newId = getService().addEnclosure(new Enclosure(null, capacity, food));
-        newId.ifPresent(System.out::println);
+        newId.ifPresent(IO::println);
     }
 
     @Command(name = "update", description = "Update enclosure")

@@ -9,6 +9,7 @@ import org.springframework.shell.core.command.annotation.Command;
 import org.springframework.shell.core.command.annotation.CommandGroup;
 import org.springframework.stereotype.Component;
 
+import java.lang.IO;
 import java.util.Collection;
 import java.util.Optional;
 
@@ -25,12 +26,12 @@ public class AnimalCommands {
 
     @Command(name = "get", description = "Get animal")
     public void get(@Argument(index = 0, description = "index") int index) {
-        System.out.println(getService().getAnimal(index));
+        IO.println(getService().getAnimal(index));
     }
 
     @Command(name = "get-all", description = "Get all animals")
     public void getAll() {
-        getService().getAnimals().forEach(System.out::println);
+        getService().getAnimals().forEach(IO::println);
     }
 
     @Command(name = "add", description = "Add animal")
@@ -41,7 +42,7 @@ public class AnimalCommands {
     ) {
         Optional<Integer> newId = zooServiceManager
                 .getService().addAnimal(new Animal(null, enclosure_id, type, weight, hunger));
-        newId.ifPresent(System.out::println);
+        newId.ifPresent(IO::println);
     }
 
     @Command(name = "update", description = "Update animal")
@@ -66,12 +67,12 @@ public class AnimalCommands {
         Optional<AnimalsByEnclosure> animalsByEnclosure = getService().getAnimalsByEnclosure(id);
         if (animalsByEnclosure.isEmpty())
             return;
-        System.out.println(animalsByEnclosure.get());
+        IO.println(animalsByEnclosure.get());
     }
 
     @Command(name = "get-all-by-enclosure", description = "Get all animals by enclosure")
     public void getAllByEnclosure() {
         Collection<AnimalsByEnclosure> animalsByEnclosure = getService().getAnimalsByEnclosure();
-        animalsByEnclosure.forEach(System.out::println);
+        animalsByEnclosure.forEach(IO::println);
     }
 }
