@@ -7,6 +7,8 @@ import org.aspectj.lang.annotation.Aspect;
 import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Component;
 
+import java.util.Collection;
+import java.util.Collections;
 import java.util.Optional;
 
 @Slf4j
@@ -39,6 +41,20 @@ public class DataAccessExceptionCatcher {
         catch (DataAccessException e) {
             log.warn(e.getMessage(), e);
             return false;
+        }
+    }
+
+    @Around("execution(java.util.Collection com.tsvdh.spring_postgres_demo.*.service.*.*(..))")
+    public Collection<?> catchAndReturnCollection(ProceedingJoinPoint joinPoint) throws Throwable {
+        try {
+            Object obj = joinPoint.proceed();
+            if (obj instanceof Collection<?>)
+                return (Collection<?>) obj;
+            throw new RuntimeException("Method did not return 'Collection'");
+        }
+        catch (DataAccessException e) {
+            log.warn(e.getMessage(), e);
+            return Collections.emptyList();
         }
     }
 }

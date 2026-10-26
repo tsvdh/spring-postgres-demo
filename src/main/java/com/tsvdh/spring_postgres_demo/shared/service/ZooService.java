@@ -29,7 +29,7 @@ public interface ZooService {
 
     Boolean deleteEnclosure(int id);
 
-    Optional<Collection<AnimalsByEnclosure>> getAnimalsByEnclosure(int id);
+    Optional<AnimalsByEnclosure> getAnimalsByEnclosure(int id);
 
     Collection<AnimalsByEnclosure> getAnimalsByEnclosure();
 }

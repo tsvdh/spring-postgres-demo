@@ -7,23 +7,36 @@ import lombok.ToString;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Table;
 
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
 @Getter @Setter
 @AllArgsConstructor
 @ToString
 @Table(name = "animals")
 public class Animal {
 
-    @Id Integer id;
+    private @Id Integer id;
 
-    int enclosureId;
-    String type;
-    int weight;
-    int hunger;
+    private int enclosureId;
+    private String type;
+    private int weight;
+    private int hunger;
 
     public void updateWithOther(Animal other) {
         enclosureId = other.enclosureId;
         type = other.type;
         weight = other.weight;
         hunger = other.hunger;
+    }
+
+    public static Animal makeFrom(ResultSet resultSet) throws SQLException {
+        return new Animal(
+            resultSet.getInt("id"),
+            resultSet.getInt("enclosure_id"),
+            resultSet.getString("type"),
+            resultSet.getInt("weight"),
+            resultSet.getInt("hunger")
+        );
     }
 }

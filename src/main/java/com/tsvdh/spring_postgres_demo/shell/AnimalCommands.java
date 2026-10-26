@@ -63,10 +63,10 @@ public class AnimalCommands {
 
     @Command(name = "get-by-enclosure", description = "Get animals by enclosure")
     public void getByEnclosure(@Argument(index = 0, description = "id") int id) {
-        Optional<Collection<AnimalsByEnclosure>> animalsByEnclosure = getService().getAnimalsByEnclosure(id);
+        Optional<AnimalsByEnclosure> animalsByEnclosure = getService().getAnimalsByEnclosure(id);
         if (animalsByEnclosure.isEmpty())
             return;
-        animalsByEnclosure.get().forEach(System.out::println);
+        System.out.println(animalsByEnclosure.get());
     }
 
     @Command(name = "get-all-by-enclosure", description = "Get all animals by enclosure")

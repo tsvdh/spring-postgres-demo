@@ -11,7 +11,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Collections;
 import java.util.Optional;
 
 @Service
@@ -98,12 +97,12 @@ public class ZooServiceDataJDBC implements ZooService {
     }
 
     @Override
-    public Optional<Collection<AnimalsByEnclosure>> getAnimalsByEnclosure(int id) {
-        return Optional.empty();
+    public Optional<AnimalsByEnclosure> getAnimalsByEnclosure(int id) {
+        return animalRepository.getAnimalsByEnclosure(id);
     }
 
     @Override
     public Collection<AnimalsByEnclosure> getAnimalsByEnclosure() {
-        return Collections.emptyList();
+        return animalRepository.getAnimalsByEnclosure();
     }
 }

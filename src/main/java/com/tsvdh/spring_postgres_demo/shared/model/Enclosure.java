@@ -7,19 +7,30 @@ import lombok.ToString;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Table;
 
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
 @Getter @Setter
 @AllArgsConstructor
 @ToString
 @Table(name = "enclosures")
 public class Enclosure {
 
-    @Id Integer id;
+    private @Id Integer id;
 
-    int capacity;
-    int food;
+    private int capacity;
+    private int food;
 
     public void updateWithOther(Enclosure other) {
         capacity = other.capacity;
         food = other.food;
+    }
+
+    public static Enclosure makeFrom(ResultSet resultSet) throws SQLException {
+        return new Enclosure(
+                resultSet.getInt("id"),
+                resultSet.getInt("capacity"),
+                resultSet.getInt("food")
+        );
     }
 }

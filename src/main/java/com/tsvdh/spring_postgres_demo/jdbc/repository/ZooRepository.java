@@ -7,45 +7,12 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.util.Arrays;
 import java.util.Collection;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Repository
 @RequiredArgsConstructor
 public class ZooRepository {
-
-    private static Animal makeAnimal(ResultSet resultSet) throws SQLException {
-        return new Animal(
-                resultSet.getInt("id"),
-                resultSet.getInt("enclosure_id"),
-                resultSet.getString("type"),
-                resultSet.getInt("weight"),
-                resultSet.getInt("hunger")
-        );
-    }
-
-    private static Enclosure makeEnclosure(ResultSet resultSet) throws SQLException {
-        return new Enclosure(
-                resultSet.getInt("id"),
-                resultSet.getInt("capacity"),
-                resultSet.getInt("food"));
-    }
-
-    private static AnimalsByEnclosure makeAnimalsByEnclosure(ResultSet resultSet) throws SQLException {
-        return new AnimalsByEnclosure(
-                resultSet.getInt("enclosure_id"),
-                Arrays.stream(resultSet.getString("types")
-                                       .split(",")).collect(Collectors.toSet()),
-                resultSet.getInt("amount"),
-                resultSet.getInt("summed_weight"),
-                resultSet.getFloat("avg_weight"),
-                resultSet.getInt("summed_weight")
-        );
-    }
 
     private final JdbcTemplate jdbcTemplate;
 
@@ -55,7 +22,7 @@ public class ZooRepository {
                 SELECT * FROM animals
                 WHERE id = ?
                 """,
-                rs -> rs.next() ? Optional.of(makeAnimal(rs)) : Optional.empty(),
+                rs -> rs.next() ? Optional.of(Animal.makeFrom(rs)) : Optional.empty(),
                 id
         );
     }
@@ -65,7 +32,7 @@ public class ZooRepository {
                 """
                 SELECT * FROM animals
                 """,
-                (rs, _) -> makeAnimal(rs)
+                (rs, _) -> Animal.makeFrom(rs)
         );
     }
 
@@ -110,7 +77,7 @@ public class ZooRepository {
                 SELECT * FROM enclosures
                 WHERE id = ?
                 """,
-                rs -> rs.next() ? Optional.of(makeEnclosure(rs)) : Optional.empty(),
+                rs -> rs.next() ? Optional.of(Enclosure.makeFrom(rs)) : Optional.empty(),
                 id
         );
     }
@@ -120,7 +87,7 @@ public class ZooRepository {
                 """
                 SELECT * FROM enclosures
                 """,
-                (rs, _) -> makeEnclosure(rs)
+                (rs, _) -> Enclosure.makeFrom(rs)
         );
     }
 
@@ -159,20 +126,20 @@ public class ZooRepository {
         ) > 0;
     }
 
-    public Collection<AnimalsByEnclosure> getAnimalsByEnclosure(int id) {
+    public Optional<AnimalsByEnclosure> getAnimalsByEnclosure(int id) {
         return jdbcTemplate.query(
                 """
                 SELECT e.id as enclosure_id,
-                       string_agg(a.type, ',') as types,
-                       count(*) as amount,
-                       sum(a.weight) as summed_weight,
-                       avg(a.weight) as avg_weight,
-                       sum(a.hunger) as summed_hunger
+                   string_agg(a.type, ',') as types,
+                   count(*) as amount,
+                   sum(a.weight) as summed_weight,
+                   avg(a.weight) as average_weight,
+                   sum(a.hunger) as summed_hunger
                 FROM animals a JOIN enclosures e ON a.enclosure_id = e.id
                 WHERE e.id = ?
                 GROUP BY e.id
                 """,
-                (rs, _) -> makeAnimalsByEnclosure(rs),
+                (rs) -> rs.next() ? Optional.of(AnimalsByEnclosure.makeFrom(rs)) : Optional.empty(),
                 id
         );
     }
@@ -181,15 +148,15 @@ public class ZooRepository {
         return jdbcTemplate.query(
                 """
                 SELECT e.id as enclosure_id,
-                       string_agg(a.type, ',') as types,
-                       count(*) as amount,
-                       sum(a.weight) as summed_weight,
-                       avg(a.weight) as avg_weight,
-                       sum(a.hunger) as summed_hunger
+                    string_agg(a.type, ',') as types,
+                    count(*) as amount,
+                    sum(a.weight) as summed_weight,
+                    avg(a.weight) as average_weight,
+                    sum(a.hunger) as summed_hunger
                 FROM animals a JOIN enclosures e ON a.enclosure_id = e.id
                 GROUP BY e.id
                 """,
-                (rs, _) -> makeAnimalsByEnclosure(rs)
+                (rs, _) -> AnimalsByEnclosure.makeFrom(rs)
         );
     }
 }

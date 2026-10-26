@@ -57,8 +57,8 @@ public class ZooServiceJDBC implements ZooService {
         return zooRepository.deleteEnclosure(id);
     }
 
-    public Optional<Collection<AnimalsByEnclosure>> getAnimalsByEnclosure(int id) {
-        return Optional.of(zooRepository.getAnimalsByEnclosure(id));
+    public Optional<AnimalsByEnclosure> getAnimalsByEnclosure(int id) {
+        return zooRepository.getAnimalsByEnclosure(id);
     }
 
     public Collection<AnimalsByEnclosure> getAnimalsByEnclosure() {
