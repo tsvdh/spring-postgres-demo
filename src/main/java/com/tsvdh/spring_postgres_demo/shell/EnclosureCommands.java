@@ -3,13 +3,11 @@ package com.tsvdh.spring_postgres_demo.shell;
 import com.tsvdh.spring_postgres_demo.shared.model.Enclosure;
 import com.tsvdh.spring_postgres_demo.shared.service.ZooService;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.shell.core.command.annotation.Argument;
 import org.springframework.shell.core.command.annotation.Command;
 import org.springframework.shell.core.command.annotation.CommandGroup;
 import org.springframework.stereotype.Component;
 
-@Slf4j
 @Component
 @RequiredArgsConstructor
 @CommandGroup(name = "Enclosure commands", prefix = "enclosures")

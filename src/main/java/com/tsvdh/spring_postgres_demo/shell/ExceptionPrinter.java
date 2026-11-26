@@ -11,18 +11,18 @@ import org.springframework.stereotype.Component;
 @Component
 public class ExceptionPrinter {
 
-    private boolean showStackTraces = false;
+    private boolean showStackTrace = false;
 
     @Command(name = "toggle-stack-trace", description = "Toggle printing of stack trace")
     public void toggleStackTrace() {
-        showStackTraces = !showStackTraces;
+        showStackTrace = !showStackTrace;
     }
 
     @AfterThrowing(
             pointcut = "@annotation(org.springframework.shell.core.command.annotation.Command)",
             throwing = "exception")
     public void catchAnyException(Exception exception) {
-        if (showStackTraces)
+        if (showStackTrace)
             log.warn(exception.getMessage(), exception);
     }
 }

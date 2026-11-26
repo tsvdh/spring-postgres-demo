@@ -26,7 +26,7 @@ public class ZooServiceJDBC implements ZooService {
         return zooRepository.getAnimals();
     }
 
-    public Integer addAnimal(Animal animal) {
+    public int addAnimal(Animal animal) {
         return zooRepository.addAnimal(animal);
     }
 
@@ -55,7 +55,7 @@ public class ZooServiceJDBC implements ZooService {
         return zooRepository.getEnclosures();
     }
 
-    public Integer addEnclosure(Enclosure enclosure) {
+    public int addEnclosure(Enclosure enclosure) {
         return zooRepository.addEnclosure(enclosure);
     }
 

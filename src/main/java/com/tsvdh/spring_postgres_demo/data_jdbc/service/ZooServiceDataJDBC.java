@@ -33,7 +33,7 @@ public class ZooServiceDataJDBC implements ZooService {
     }
 
     @Override
-    public Integer addAnimal(Animal animal) {
+    public int addAnimal(Animal animal) {
         return animalRepository.save(animal).getId();
     }
 
@@ -69,7 +69,7 @@ public class ZooServiceDataJDBC implements ZooService {
     }
 
     @Override
-    public Integer addEnclosure(Enclosure enclosure) {
+    public int addEnclosure(Enclosure enclosure) {
         return enclosureRepository.save(enclosure).getId();
     }
 

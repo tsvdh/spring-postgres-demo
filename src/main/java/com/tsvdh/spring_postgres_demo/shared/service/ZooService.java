@@ -12,7 +12,7 @@ public interface ZooService {
 
     Collection<Animal> getAnimals();
 
-    Integer addAnimal(Animal animal);
+    int addAnimal(Animal animal);
 
     void updateAnimal(Animal newAnimal);
 
@@ -22,7 +22,7 @@ public interface ZooService {
 
     Collection<Enclosure> getEnclosures();
 
-    Integer addEnclosure(Enclosure enclosure);
+    int addEnclosure(Enclosure enclosure);
 
     void updateEnclosure(Enclosure newEnclosure);
 
