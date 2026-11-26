@@ -23,11 +23,12 @@ public class Animal {
     private int weight;
     private int hunger;
 
-    public void updateWithOther(Animal other) {
+    public Animal updateWithOther(Animal other) {
         enclosureId = other.enclosureId;
         type = other.type;
         weight = other.weight;
         hunger = other.hunger;
+        return this;
     }
 
     public static Animal makeFrom(ResultSet resultSet) throws SQLException {

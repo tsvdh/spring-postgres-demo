@@ -9,9 +9,6 @@ import org.springframework.shell.core.command.annotation.Command;
 import org.springframework.shell.core.command.annotation.CommandGroup;
 import org.springframework.stereotype.Component;
 
-import java.lang.IO;
-import java.util.Optional;
-
 @Slf4j
 @Component
 @RequiredArgsConstructor
@@ -38,8 +35,8 @@ public class EnclosureCommands {
     public void add(@Argument(index = 0, description = "capacity") int capacity,
                     @Argument(index = 1, description = "food") int food
     ) {
-        Optional<Integer> newId = getService().addEnclosure(new Enclosure(null, capacity, food));
-        newId.ifPresent(IO::println);
+        int newId = getService().addEnclosure(new Enclosure(null, capacity, food));
+        IO.println(newId);
     }
 
     @Command(name = "update", description = "Update enclosure")
@@ -47,13 +44,13 @@ public class EnclosureCommands {
                        @Argument(index = 1, description = "capacity") int capacity,
                        @Argument(index = 2, description = "food") int food
     ) {
-        boolean success = getService().updateEnclosure(new Enclosure(id, capacity, food));
-        System.out.printf("Success: %s\n", success);
+        getService().updateEnclosure(new Enclosure(id, capacity, food));
+        IO.println("Success");
     }
 
     @Command(name = "delete", description = "Delete enclosure")
     public void delete(@Argument(index = 0, description = "id") int id) {
-        boolean success = getService().deleteEnclosure(id);
-        System.out.printf("Success: %s\n", success);
+        getService().deleteEnclosure(id);
+        IO.println("Success");
     }
 }

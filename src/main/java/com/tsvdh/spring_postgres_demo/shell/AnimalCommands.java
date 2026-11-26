@@ -9,9 +9,7 @@ import org.springframework.shell.core.command.annotation.Command;
 import org.springframework.shell.core.command.annotation.CommandGroup;
 import org.springframework.stereotype.Component;
 
-import java.lang.IO;
 import java.util.Collection;
-import java.util.Optional;
 
 @Component
 @RequiredArgsConstructor
@@ -40,9 +38,8 @@ public class AnimalCommands {
                     @Argument(index = 2, description = "weight") int weight,
                     @Argument(index = 3, description = "hunger") int hunger
     ) {
-        Optional<Integer> newId = zooServiceManager
-                .getService().addAnimal(new Animal(null, enclosure_id, type, weight, hunger));
-        newId.ifPresent(IO::println);
+        int newId = getService().addAnimal(new Animal(null, enclosure_id, type, weight, hunger));
+        IO.println(newId);
     }
 
     @Command(name = "update", description = "Update animal")
@@ -52,22 +49,20 @@ public class AnimalCommands {
                        @Argument(index = 3, description = "weight") int weight,
                        @Argument(index = 4, description = "hunger") int hunger
     ) {
-        boolean success = getService().updateAnimal(new Animal(id, enclosure_id, type, weight, hunger));
-        System.out.printf("Success: %s\n", success);
+        getService().updateAnimal(new Animal(id, enclosure_id, type, weight, hunger));
+        IO.println("Success");
     }
 
     @Command(name = "delete", description = "Delete animal")
     public void delete(@Argument(index = 0, description = "id") int id) {
-        boolean success = getService().deleteAnimal(id);
-        System.out.printf("Success: %s\n", success);
+        getService().deleteAnimal(id);
+        IO.println("Success");
     }
 
     @Command(name = "get-by-enclosure", description = "Get animals by enclosure")
     public void getByEnclosure(@Argument(index = 0, description = "id") int id) {
-        Optional<AnimalsByEnclosure> animalsByEnclosure = getService().getAnimalsByEnclosure(id);
-        if (animalsByEnclosure.isEmpty())
-            return;
-        IO.println(animalsByEnclosure.get());
+        AnimalsByEnclosure animalsByEnclosure = getService().getAnimalsByEnclosure(id);
+        IO.println(animalsByEnclosure);
     }
 
     @Command(name = "get-all-by-enclosure", description = "Get all animals by enclosure")

@@ -2,6 +2,7 @@ package com.tsvdh.spring_postgres_demo.data_jdbc.service;
 
 import com.tsvdh.spring_postgres_demo.data_jdbc.repository.AnimalRepository;
 import com.tsvdh.spring_postgres_demo.data_jdbc.repository.EnclosureRepository;
+import com.tsvdh.spring_postgres_demo.shared.exceptions.IdDoesNotExistException;
 import com.tsvdh.spring_postgres_demo.shared.model.Animal;
 import com.tsvdh.spring_postgres_demo.shared.model.Enclosure;
 import com.tsvdh.spring_postgres_demo.shared.model.projection.AnimalsByEnclosure;
@@ -11,7 +12,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -21,8 +21,8 @@ public class ZooServiceDataJDBC implements ZooService {
     private final EnclosureRepository enclosureRepository;
 
     @Override
-    public Optional<Animal> getAnimal(int id) {
-        return animalRepository.findById(id);
+    public Animal getAnimal(int id) {
+        return animalRepository.findById(id).orElseThrow(() -> new IdDoesNotExistException(id));
     }
 
     @Override
@@ -33,34 +33,32 @@ public class ZooServiceDataJDBC implements ZooService {
     }
 
     @Override
-    public Optional<Integer> addAnimal(Animal animal) {
-        return Optional.of(animalRepository.save(animal).getId());
+    public Integer addAnimal(Animal animal) {
+        return animalRepository.save(animal).getId();
     }
 
     @Override
-    public Boolean updateAnimal(Animal newAnimal) {
-        Optional<Animal> optAnimal = animalRepository.findById(newAnimal.getId());
+    public void updateAnimal(Animal newAnimal) {
+        var optAnimal = animalRepository.findById(newAnimal.getId());
         if (optAnimal.isEmpty())
-            return false;
+            throw new IdDoesNotExistException(newAnimal.getId());
 
         var animal = optAnimal.get();
         animal.updateWithOther(newAnimal);
         animalRepository.save(animal);
-        return true;
     }
 
     @Override
-    public Boolean deleteAnimal(int id) {
+    public void deleteAnimal(int id) {
         if (animalRepository.findById(id).isEmpty())
-            return false;
+            throw new IdDoesNotExistException(id);
 
         animalRepository.deleteById(id);
-        return true;
     }
 
     @Override
-    public Optional<Enclosure> getEnclosure(int id) {
-        return enclosureRepository.findById(id);
+    public Enclosure getEnclosure(int id) {
+        return enclosureRepository.findById(id).orElseThrow();
     }
 
     @Override
@@ -71,34 +69,32 @@ public class ZooServiceDataJDBC implements ZooService {
     }
 
     @Override
-    public Optional<Integer> addEnclosure(Enclosure enclosure) {
-        return Optional.of(enclosureRepository.save(enclosure).getId());
+    public Integer addEnclosure(Enclosure enclosure) {
+        return enclosureRepository.save(enclosure).getId();
     }
 
     @Override
-    public Boolean updateEnclosure(Enclosure newEnclosure) {
-        Optional<Enclosure> optEnclosure = enclosureRepository.findById(newEnclosure.getId());
+    public void updateEnclosure(Enclosure newEnclosure) {
+        var optEnclosure = enclosureRepository.findById(newEnclosure.getId());
         if (optEnclosure.isEmpty())
-            return false;
+            throw new IdDoesNotExistException(newEnclosure.getId());
 
         var enclosure = optEnclosure.get();
         enclosure.updateWithOther(newEnclosure);
         enclosureRepository.save(enclosure);
-        return true;
     }
 
     @Override
-    public Boolean deleteEnclosure(int id) {
+    public void deleteEnclosure(int id) {
         if (enclosureRepository.findById(id).isEmpty())
-            return false;
+            throw new IdDoesNotExistException(id);
 
         enclosureRepository.deleteById(id);
-        return true;
     }
 
     @Override
-    public Optional<AnimalsByEnclosure> getAnimalsByEnclosure(int id) {
-        return animalRepository.getAnimalsByEnclosure(id);
+    public AnimalsByEnclosure getAnimalsByEnclosure(int id) {
+        return animalRepository.getAnimalsByEnclosure(id).orElseThrow();
     }
 
     @Override

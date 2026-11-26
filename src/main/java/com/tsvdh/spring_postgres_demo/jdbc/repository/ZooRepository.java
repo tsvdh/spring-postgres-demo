@@ -50,25 +50,25 @@ public class ZooRepository {
         );
     }
 
-    public boolean updateAnimal(Animal animal) {
-        return jdbcTemplate.update(
+    public void updateAnimal(Animal animal) {
+        jdbcTemplate.update(
                 """
                 UPDATE animals
                 SET type = ?, weight = ?, enclosure_id = ?, hunger = ?
                 WHERE id = ?
                 """,
                 animal.getEnclosureId(), animal.getType(), animal.getWeight(), animal.getHunger(), animal.getId()
-        ) > 0;
+        );
     }
 
-    public boolean deleteAnimal(int id) {
-        return jdbcTemplate.update(
+    public void deleteAnimal(int id) {
+        jdbcTemplate.update(
                 """
                 DELETE FROM animals
                 WHERE id = ?
                 """,
                 id
-        ) > 0;
+        );
     }
 
     public Optional<Enclosure> getEnclosure(int id) {
@@ -105,25 +105,25 @@ public class ZooRepository {
         );
     }
 
-    public boolean updateEnclosure(Enclosure enclosure) {
-        return jdbcTemplate.update(
+    public void updateEnclosure(Enclosure enclosure) {
+        jdbcTemplate.update(
                 """
                 UPDATE enclosures
                 SET capacity = ?, food = ?
                 WHERE id = ?
                 """,
                 enclosure.getCapacity(), enclosure.getFood(), enclosure.getId()
-        ) > 0;
+        );
     }
 
-    public boolean deleteEnclosure(int id) {
-        return jdbcTemplate.update(
+    public void deleteEnclosure(int id) {
+        jdbcTemplate.update(
                 """
                 DELETE FROM enclosures
                 WHERE id = ?
                 """,
                 id
-        ) > 0;
+        );
     }
 
     public Optional<AnimalsByEnclosure> getAnimalsByEnclosure(int id) {

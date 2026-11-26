@@ -5,31 +5,30 @@ import com.tsvdh.spring_postgres_demo.shared.model.Enclosure;
 import com.tsvdh.spring_postgres_demo.shared.model.projection.AnimalsByEnclosure;
 
 import java.util.Collection;
-import java.util.Optional;
 
 public interface ZooService {
 
-    Optional<Animal> getAnimal(int id);
+    Animal getAnimal(int id);
 
     Collection<Animal> getAnimals();
 
-    Optional<Integer> addAnimal(Animal animal);
+    Integer addAnimal(Animal animal);
 
-    Boolean updateAnimal(Animal newAnimal);
+    void updateAnimal(Animal newAnimal);
 
-    Boolean deleteAnimal(int id);
+    void deleteAnimal(int id);
 
-    Optional<Enclosure> getEnclosure(int id);
+    Enclosure getEnclosure(int id);
 
     Collection<Enclosure> getEnclosures();
 
-    Optional<Integer> addEnclosure(Enclosure enclosure);
+    Integer addEnclosure(Enclosure enclosure);
 
-    Boolean updateEnclosure(Enclosure newEnclosure);
+    void updateEnclosure(Enclosure newEnclosure);
 
-    Boolean deleteEnclosure(int id);
+    void deleteEnclosure(int id);
 
-    Optional<AnimalsByEnclosure> getAnimalsByEnclosure(int id);
+    AnimalsByEnclosure getAnimalsByEnclosure(int id);
 
     Collection<AnimalsByEnclosure> getAnimalsByEnclosure();
 }

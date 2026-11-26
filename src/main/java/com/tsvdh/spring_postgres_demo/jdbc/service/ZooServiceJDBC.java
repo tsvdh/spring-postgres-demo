@@ -1,9 +1,10 @@
 package com.tsvdh.spring_postgres_demo.jdbc.service;
 
+import com.tsvdh.spring_postgres_demo.jdbc.repository.ZooRepository;
+import com.tsvdh.spring_postgres_demo.shared.exceptions.IdDoesNotExistException;
 import com.tsvdh.spring_postgres_demo.shared.model.Animal;
 import com.tsvdh.spring_postgres_demo.shared.model.Enclosure;
 import com.tsvdh.spring_postgres_demo.shared.model.projection.AnimalsByEnclosure;
-import com.tsvdh.spring_postgres_demo.jdbc.repository.ZooRepository;
 import com.tsvdh.spring_postgres_demo.shared.service.ZooService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -17,48 +18,66 @@ public class ZooServiceJDBC implements ZooService {
 
     private final ZooRepository zooRepository;
 
-    public Optional<Animal> getAnimal(int id) {
-        return zooRepository.getAnimal(id);
+    public Animal getAnimal(int id) {
+        return zooRepository.getAnimal(id).orElseThrow(() -> new IdDoesNotExistException(id));
     }
 
     public Collection<Animal> getAnimals() {
         return zooRepository.getAnimals();
     }
 
-    public Optional<Integer> addAnimal(Animal animal) {
-        return Optional.of(zooRepository.addAnimal(animal));
+    public Integer addAnimal(Animal animal) {
+        return zooRepository.addAnimal(animal);
     }
 
-    public Boolean updateAnimal(Animal animal) {
-        return zooRepository.updateAnimal(animal);
+    public void updateAnimal(Animal newAnimal) {
+        Optional<Animal> optAnimal = zooRepository.getAnimal(newAnimal.getId());
+        if (optAnimal.isEmpty())
+            throw new IdDoesNotExistException(newAnimal.getId());
+
+        var animal = optAnimal.get();
+        animal.updateWithOther(newAnimal);
+        zooRepository.updateAnimal(animal);
     }
 
-    public Boolean deleteAnimal(int id) {
-        return zooRepository.deleteAnimal(id);
+    public void deleteAnimal(int id) {
+        if (zooRepository.getAnimal(id).isEmpty())
+            throw new IdDoesNotExistException(id);
+
+        zooRepository.deleteAnimal(id);
     }
 
-    public Optional<Enclosure> getEnclosure(int id) {
-        return zooRepository.getEnclosure(id);
+    public Enclosure getEnclosure(int id) {
+        return zooRepository.getEnclosure(id).orElseThrow();
     }
 
     public Collection<Enclosure> getEnclosures() {
         return zooRepository.getEnclosures();
     }
 
-    public Optional<Integer> addEnclosure(Enclosure enclosure) {
-        return Optional.of(zooRepository.addEnclosure(enclosure));
+    public Integer addEnclosure(Enclosure enclosure) {
+        return zooRepository.addEnclosure(enclosure);
     }
 
-    public Boolean updateEnclosure(Enclosure enclosure) {
-        return zooRepository.updateEnclosure(enclosure);
+    public void updateEnclosure(Enclosure newEnclosure) {
+        var optEnclosure = zooRepository.getEnclosure(newEnclosure.getId());
+        if (optEnclosure.isEmpty())
+            throw new IdDoesNotExistException(newEnclosure.getId());
+
+        var enclosure = optEnclosure.get();
+        enclosure.updateWithOther(newEnclosure);
+        zooRepository.updateEnclosure(enclosure);
     }
 
-    public Boolean deleteEnclosure(int id) {
-        return zooRepository.deleteEnclosure(id);
+    public void deleteEnclosure(int id) {
+        if (zooRepository.getEnclosure(id).isEmpty())
+            throw new IdDoesNotExistException(id);
+
+        zooRepository.deleteEnclosure(id);
     }
 
-    public Optional<AnimalsByEnclosure> getAnimalsByEnclosure(int id) {
-        return zooRepository.getAnimalsByEnclosure(id);
+    public AnimalsByEnclosure getAnimalsByEnclosure(int id) {
+        return zooRepository.getAnimalsByEnclosure(id).orElseThrow();
     }
 
     public Collection<AnimalsByEnclosure> getAnimalsByEnclosure() {
