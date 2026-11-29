@@ -1,6 +1,7 @@
 package com.tsvdh.spring_postgres_demo.shell;
 
 import com.tsvdh.spring_postgres_demo.shared.model.Enclosure;
+import com.tsvdh.spring_postgres_demo.shared.model.request.EnclosureRequest;
 import com.tsvdh.spring_postgres_demo.shared.service.ZooService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.shell.core.command.annotation.Argument;
@@ -33,7 +34,7 @@ public class EnclosureCommands {
     public void add(@Argument(index = 0, description = "capacity") int capacity,
                     @Argument(index = 1, description = "food") int food
     ) {
-        int newId = getService().addEnclosure(new Enclosure(null, capacity, food));
+        int newId = getService().addEnclosure(new EnclosureRequest(capacity, food));
         IO.println(newId);
     }
 

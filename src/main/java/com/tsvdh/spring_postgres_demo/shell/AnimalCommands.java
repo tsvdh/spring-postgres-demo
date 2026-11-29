@@ -2,6 +2,7 @@ package com.tsvdh.spring_postgres_demo.shell;
 
 import com.tsvdh.spring_postgres_demo.shared.model.Animal;
 import com.tsvdh.spring_postgres_demo.shared.model.projection.AnimalsByEnclosure;
+import com.tsvdh.spring_postgres_demo.shared.model.request.AnimalRequest;
 import com.tsvdh.spring_postgres_demo.shared.service.ZooService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.shell.core.command.annotation.Argument;
@@ -38,7 +39,7 @@ public class AnimalCommands {
                     @Argument(index = 2, description = "weight") int weight,
                     @Argument(index = 3, description = "hunger") int hunger
     ) {
-        int newId = getService().addAnimal(new Animal(null, enclosure_id, type, weight, hunger));
+        int newId = getService().addAnimal(new AnimalRequest(enclosure_id, type, weight, hunger));
         IO.println(newId);
     }
 

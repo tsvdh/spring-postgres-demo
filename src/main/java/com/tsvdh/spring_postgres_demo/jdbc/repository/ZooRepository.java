@@ -3,6 +3,8 @@ package com.tsvdh.spring_postgres_demo.jdbc.repository;
 import com.tsvdh.spring_postgres_demo.shared.model.Animal;
 import com.tsvdh.spring_postgres_demo.shared.model.Enclosure;
 import com.tsvdh.spring_postgres_demo.shared.model.projection.AnimalsByEnclosure;
+import com.tsvdh.spring_postgres_demo.shared.model.request.AnimalRequest;
+import com.tsvdh.spring_postgres_demo.shared.model.request.EnclosureRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -36,7 +38,7 @@ public class ZooRepository {
         );
     }
 
-    public int addAnimal(Animal animal) {
+    public int addAnimal(AnimalRequest animalRequest) {
         return jdbcTemplate.query(
                 """
                 INSERT INTO animals VALUES (default, ?, ?, ?, ?)
@@ -46,7 +48,7 @@ public class ZooRepository {
                     rs.next();
                     return rs.getInt("id");
                 },
-                animal.getEnclosureId(), animal.getType(), animal.getWeight(), animal.getHunger()
+                animalRequest.getEnclosureId(), animalRequest.getType(), animalRequest.getWeight(), animalRequest.getHunger()
         );
     }
 
@@ -91,7 +93,7 @@ public class ZooRepository {
         );
     }
 
-    public int addEnclosure(Enclosure enclosure) {
+    public int addEnclosure(EnclosureRequest enclosureRequest) {
         return jdbcTemplate.query(
                 """
                 INSERT INTO enclosures VALUES (default, ?, ?)
@@ -101,7 +103,7 @@ public class ZooRepository {
                     rs.next();
                     return rs.getInt("id");
                 },
-                enclosure.getCapacity(), enclosure.getFood()
+                enclosureRequest.getCapacity(), enclosureRequest.getFood()
         );
     }
 

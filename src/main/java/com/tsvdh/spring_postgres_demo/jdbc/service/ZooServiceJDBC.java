@@ -1,6 +1,8 @@
 package com.tsvdh.spring_postgres_demo.jdbc.service;
 
 import com.tsvdh.spring_postgres_demo.jdbc.repository.ZooRepository;
+import com.tsvdh.spring_postgres_demo.shared.model.request.AnimalRequest;
+import com.tsvdh.spring_postgres_demo.shared.model.request.EnclosureRequest;
 import com.tsvdh.spring_postgres_demo.web.exceptions.IdDoesNotExistException;
 import com.tsvdh.spring_postgres_demo.shared.model.Animal;
 import com.tsvdh.spring_postgres_demo.shared.model.Enclosure;
@@ -26,8 +28,8 @@ public class ZooServiceJDBC implements ZooService {
         return zooRepository.getAnimals();
     }
 
-    public int addAnimal(Animal animal) {
-        return zooRepository.addAnimal(animal);
+    public int addAnimal(AnimalRequest animalRequest) {
+        return zooRepository.addAnimal(animalRequest);
     }
 
     public void updateAnimal(Animal newAnimal) {
@@ -55,8 +57,8 @@ public class ZooServiceJDBC implements ZooService {
         return zooRepository.getEnclosures();
     }
 
-    public int addEnclosure(Enclosure enclosure) {
-        return zooRepository.addEnclosure(enclosure);
+    public int addEnclosure(EnclosureRequest enclosureRequest) {
+        return zooRepository.addEnclosure(enclosureRequest);
     }
 
     public void updateEnclosure(Enclosure newEnclosure) {

@@ -1,6 +1,10 @@
 package com.tsvdh.spring_postgres_demo.web;
 
 import com.tsvdh.spring_postgres_demo.shared.model.Animal;
+import com.tsvdh.spring_postgres_demo.shared.model.Enclosure;
+import com.tsvdh.spring_postgres_demo.shared.model.projection.AnimalsByEnclosure;
+import com.tsvdh.spring_postgres_demo.shared.model.request.AnimalRequest;
+import com.tsvdh.spring_postgres_demo.shared.model.request.EnclosureRequest;
 import com.tsvdh.spring_postgres_demo.shared.service.ZooService;
 import com.tsvdh.spring_postgres_demo.shell.ZooServiceManager;
 import lombok.RequiredArgsConstructor;
@@ -38,8 +42,8 @@ public class ZooController {
     }
 
     @PostMapping("animals/add")
-    public int updateAnimal(@RequestBody Animal animal) {
-        return zooServiceManager.getService().addAnimal(animal);
+    public int updateAnimal(@RequestBody AnimalRequest animalRequest) {
+        return zooServiceManager.getService().addAnimal(animalRequest);
     }
 
     @PutMapping("animals/update")
@@ -50,5 +54,40 @@ public class ZooController {
     @DeleteMapping("animals/delete")
     public void deleteAnimal(@RequestParam int id) {
         zooServiceManager.getService().deleteAnimal(id);
+    }
+
+    @GetMapping("enclosures/{id}")
+    public Enclosure getEnclosure(@PathVariable int id) {
+        return zooServiceManager.getService().getEnclosure(id);
+    }
+
+    @GetMapping("enclosures/all")
+    public Collection<Enclosure> getEnclosures() {
+        return zooServiceManager.getService().getEnclosures();
+    }
+
+    @PostMapping("enclosures/add")
+    public int addEnclosure(@RequestBody EnclosureRequest enclosureRequest) {
+        return zooServiceManager.getService().addEnclosure(enclosureRequest);
+    }
+
+    @PutMapping("enclosures/update")
+    public void updateEnclosure(@RequestBody Enclosure newEnclosure) {
+        zooServiceManager.getService().updateEnclosure(newEnclosure);
+    }
+
+    @DeleteMapping("enclosures/delete")
+    public void deleteEnclosure(@RequestParam int id) {
+        zooServiceManager.getService().deleteEnclosure(id);
+    }
+
+    @GetMapping("animals/group-by-enclosure/{id}")
+    public AnimalsByEnclosure getAnimalsByEnclosure(@PathVariable int id) {
+        return zooServiceManager.getService().getAnimalsByEnclosure(id);
+    }
+
+    @GetMapping("animals/group-by-enclosure/all")
+    public Collection<AnimalsByEnclosure> getAnimalsByEnclosure() {
+        return zooServiceManager.getService().getAnimalsByEnclosure();
     }
 }
