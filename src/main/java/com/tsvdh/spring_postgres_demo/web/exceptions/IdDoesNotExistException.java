@@ -1,4 +1,4 @@
-package com.tsvdh.spring_postgres_demo.shared.exceptions;
+package com.tsvdh.spring_postgres_demo.web.exceptions;
 
 public class IdDoesNotExistException extends RuntimeException {
 

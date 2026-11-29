@@ -1,7 +1,7 @@
 package com.tsvdh.spring_postgres_demo.jdbc.service;
 
 import com.tsvdh.spring_postgres_demo.jdbc.repository.ZooRepository;
-import com.tsvdh.spring_postgres_demo.shared.exceptions.IdDoesNotExistException;
+import com.tsvdh.spring_postgres_demo.web.exceptions.IdDoesNotExistException;
 import com.tsvdh.spring_postgres_demo.shared.model.Animal;
 import com.tsvdh.spring_postgres_demo.shared.model.Enclosure;
 import com.tsvdh.spring_postgres_demo.shared.model.projection.AnimalsByEnclosure;
